@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mind in Play</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a sporty, confident brand site for sports psychology, several pages
+   IDEA a match-day programme / pitch seen from above, the mind's route drawn across it
+   PICTURE start page: full-bleed navy pitch, orange focus route ending at the logo; subpages get a slim pitch banner
+   COLOUR navy #0c0e11 (logo ground), white, orange #ff6b1a accent
+   TYPE Inter Tight 500/600, tight tracking
+   LAYOUT hash-routed views; start = hero, three doorway tiles, weekly exercise + latest posts, newsletter strip */
+:root{color-scheme:light dark;--navy:#0c0e11;--or:#ff6b1a;--bg:light-dark(#ffffff,#061a33);--ink:light-dark(#0b1626,#eef3f9);--soft:light-dark(#f1f4f8,#0b2343);--line:light-dark(#d9e0ea,#1d3a60);--mut:light-dark(#4a5870,#a9b8cc);--orT:light-dark(#c4540a,#ff9a4a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Inter Tight",system-ui,sans-serif;font-weight:500;line-height:1.04;letter-spacing:-.035em;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.6vw,48px)}
+h3{font-size:25px}
+.band{padding-block:clamp(36px,5.5vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+[data-view]{display:none}
+[data-view].on{display:block}
+nav{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;border-bottom:1px solid #2a2d33}
+nav .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.brand{font:600 24px/1 "Inter Tight",sans-serif;text-decoration:none;white-space:nowrap}
+.brand b{color:var(--or)}
+.links{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.links a{text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600;font-size:15px;border-bottom:3px solid transparent}
+.links a:hover,.links a:focus-visible{background:#2a2d33}
+.links a[aria-current=page]{border-bottom-color:var(--or)}
+.links .cta{background:var(--or);color:#1a0b00}
+.links .cta:hover{background:#ff8540}
+.links .cta[aria-current=page]{border-bottom-color:#fff}
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(48px,8vw,120px)}
+.hero h1{font-size:clamp(46px,7vw,88px)}
+.hero h1 span{display:block;color:#b9bbbf;font-size:.5em;font-weight:700;margin-bottom:10px}
+.hero p{font-size:19px;color:#b9bbbf;max-width:32em;margin:20px 0 28px}
+.logo{width:100%;max-width:540px;justify-self:end;border-radius:18px;box-shadow:0 30px 60px -30px #000,0 0 0 1px #2a2d33}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid transparent;cursor:pointer;font-size:16px;font-family:inherit}
+.btn.o{background:var(--or);color:#1a0b00}
+.btn.o:hover{background:#ff8540}
+.btn.g{border-color:#55585e;color:#fff;background:transparent}
+.btn.g:hover{border-color:#fff}
+.btn.l{border-color:var(--line);color:var(--ink);background:transparent}
+.btn:focus-visible,.chip:focus-visible,.tile:focus-visible,.post:focus-visible,summary:focus-visible,input:focus-visible,.links a:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.sub{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.sub>svg{position:absolute;inset:0;width:100%;height:100%}
+.sub .wrap{position:relative;padding-block:clamp(36px,5vw,64px)}
+.sub h1{font-size:clamp(40px,6vw,68px)}
+.sub p{color:#b9bbbf;max-width:38em;margin:12px 0 0;font-size:18px}
+.crumb{font-size:14px;color:#b9bbbf;text-decoration:none;display:inline-block;margin-bottom:14px}
+.crumb:hover{color:#fff}
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:-56px;position:relative}
+.tile{display:flex;flex-direction:column;gap:10px;text-decoration:none;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 20px 40px -28px #0c0e11;transition:transform .2s,border-color .2s}
+.tile:hover{transform:translateY(-4px);border-color:var(--or)}
+.tile svg{width:64px;height:64px}
+.tile p{margin:0;color:var(--mut);font-size:16px}
+.tile .go{margin-top:auto;font-weight:600;color:var(--orT)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;align-items:start}
+.feat{background:var(--navy);color:#fff;border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.feat .tag{color:#ff8a4a}
+.feat ol{margin:0;padding-left:22px;color:#d6d7d9}
+.feat li{margin-bottom:6px}
+.big{font:600 64px/1 "Inter Tight",sans-serif;color:var(--or)}
+.big small{font:500 16px "Inter Tight",sans-serif;color:#b9bbbf;margin-left:6px}
+.list{display:flex;flex-direction:column;gap:12px}
+.li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:center;text-decoration:none;padding:10px;border-radius:14px;border:1px solid var(--line)}
+.li:hover{border-color:var(--or)}
+.li .art{height:72px;border-radius:10px;overflow:hidden;background:var(--navy)}
+.li .art svg,.post .art svg{width:100%;height:100%;display:block}
+.li strong{display:block;font-size:18px;line-height:1.3}
+.tag{font-size:13px;font-weight:600;color:var(--orT)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.head p{margin:8px 0 0;color:var(--mut);max-width:40em}
+.note{font-size:13px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.post{display:flex;flex-direction:column;text-decoration:none;background:var(--soft);border-radius:14px;overflow:hidden;border:1px solid var(--line);transition:transform .2s}
+.post:hover{transform:translateY(-3px)}
+.post .art{height:120px;background:var(--navy)}
+.post .body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post p{margin:0;color:var(--mut);font-size:16px}
+.post .more{margin-top:auto;padding-top:8px;font-weight:600;font-size:15px}
+.article{max-width:720px;margin:0 auto}
+.article p{margin:0 0 18px;font-size:18px}
+.policy h3{font-size:26px;margin:28px 0 8px}
+.policy h3:first-child{margin-top:0}
+.take{border-left:4px solid var(--or);padding:14px 16px;background:var(--soft);border-radius:0 10px 10px 0}
+.pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:32px;padding-top:24px;border-top:1px solid var(--line)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px "Inter Tight",sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#1a0b00}
+.exl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+details.card{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:0 20px}
+details.card summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;padding:18px 0}
+details.card summary::-webkit-details-marker{display:none}
+.min{width:58px;height:58px;border-radius:12px;background:var(--navy);color:#fff;display:grid;place-items:center;text-align:center;font:600 22px/1 "Inter Tight",sans-serif}
+.min small{display:block;font:500 12px "Inter Tight",sans-serif}
+summary .t{font-weight:600;font-size:18px;line-height:1.3}
+summary .w{font-size:14px;color:var(--mut)}
+summary .pl{font-size:26px;color:var(--orT);transition:transform .2s}
+details[open] summary .pl{transform:rotate(45deg)}
+details.card ol{margin:0 0 18px;padding-left:22px}
+details.card li{margin-bottom:6px}
+.why{margin:0 0 20px;padding:12px 14px;border-radius:10px;background:var(--bg);font-size:15px}
+.news{background:var(--or);color:#1a0b00}
+.news .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+.news ul{margin:14px 0 0;padding-left:20px}
+.strip .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.strip p{margin:6px 0 0}
+.strip .btn,.news .btn{background:var(--navy);color:#fff}
+form{display:flex;flex-direction:column;gap:10px}
+label{font-weight:600;font-size:15px}
+input[type=email],input[type=text]{font:16px "Inter Tight",sans-serif;min-height:50px;padding:0 14px;border-radius:10px;border:2px solid #1a0b00;background:#fff;color:#0b1626;width:100%}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row label{display:flex;gap:8px;align-items:center;font-weight:500;min-height:44px}
+.row input{width:20px;height:20px;accent-color:var(--navy)}
+form .btn{align-self:start}
+.msg{font-weight:600;min-height:1.5em;margin:0}
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px);align-items:center}
+.about img{border-radius:18px;aspect-ratio:1;object-fit:cover;width:100%;border-bottom:6px solid var(--or)}
+.about p{color:var(--mut);margin:14px 0 0}
+.pill{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.facts{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-direction:column;gap:8px}
+.facts li{padding-left:22px;position:relative;font-weight:600}
+.facts li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;border-radius:50%;background:var(--or)}
+footer{background:var(--navy);color:#b9bbbf;font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{color:#fff}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.exl,.duo{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.hero .wrap,.news .wrap,.about{grid-template-columns:minmax(0,1fr)}.logo{justify-self:start;max-width:420px}.about img{max-width:340px}.doors{grid-template-columns:minmax(0,1fr);margin-top:-36px}}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.links a{padding:10px 8px;font-size:14px}.links{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.post,.tile,.pl{transition:none}#route{animation:none!important}}
+@keyframes draw{from{stroke-dashoffset:1400}to{stroke-dashoffset:0}}
+/* restyle: black, white and one orange accent */
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;--bg:#f6f4ef;--ink:#111214;--soft:#ece9e2;--line:#d9d6cf;--mut:#6b6d70;--orT:#c4500f}
+.hero .wrap{grid-template-columns:minmax(0,1fr);padding-block:clamp(80px,12vw,180px) clamp(56px,7vw,110px)}
+.hero h1{font-size:clamp(48px,8.4vw,120px)}
+.hero h1 span{color:#b9bbbf;font-size:.22em;font-weight:500;letter-spacing:0;margin-bottom:18px}
+.hero p{max-width:40em}
+.links .cta,.btn.o{background:#fff;color:#111214}
+.links .cta:hover,.btn.o:hover{background:var(--or);color:#1a0b00}
+.btn.o{background:var(--or);color:#1a0b00}
+.btn.o:hover{background:#ff8540}
+.news{background:#0c0e11;color:#fff}
+.news .btn,.strip .btn{background:var(--or);color:#1a0b00}
+.news input[type=email],.news input[type=text]{border-color:transparent}
+.news .crumb{color:#b9bbbf!important}
+.news a{color:#fff}
+.row input{accent-color:var(--or)}
+.tile:hover{border-color:#111214}
+.chip[aria-pressed=true]{background:#111214!important;border-color:#111214!important;color:#fff!important}
+.sub h1,.hero h1,.cta h2{letter-spacing:-.04em}
+#pre{position:fixed;inset:0;z-index:80;background:#0c0e11;color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:max(4vw,16px);transition:transform .9s cubic-bezier(.7,0,.2,1)}
+#pre.go{transform:translateY(-100%)}
+#pre .big{font-size:clamp(48px,11vw,170px);font-weight:500;letter-spacing:-.05em;line-height:.9}
+#pre .big span{display:inline-block;transform:translateY(105%);animation:pu .9s cubic-bezier(.2,.7,.1,1) forwards}
+#pre .rw{display:flex;justify-content:space-between;font-size:14px;color:#9a9ca0}
+#pcnt{font-variant-numeric:tabular-nums}
+@keyframes pu{to{transform:none}}
+@media(prefers-reduced-motion:reduce){#pre{display:none}}
+.ml-form-fieldRow{display:flex;flex-direction:column;gap:6px;margin-bottom:6px}
+.ml-error input{outline:2px solid #ff6b1a}
+.ml-form-embedSubmit .loading{opacity:.7}
+</style>
+</head>
+<body>
+<div id="pre" aria-hidden="true"><div class="rw"><span>Mind in Play</span><span id="pcnt">0</span></div><div class="big"><span>Mind</span> <span style="animation-delay:.08s">in</span> <span style="animation-delay:.16s;color:#ff6b1a">Play</span></div><div class="rw"><span>The psychology behind performance</span><span>2026</span></div></div>
+<nav aria-label="Huvudmeny"><div class="wrap">
+  <a class="brand" href="#start">MIND IN <b>PLAY</b></a>
+  <div class="links">
+    <a href="#start" data-n="start">Start</a><a href="#inlagg" data-n="inlagg">Inlägg</a><a href="#ovningar" data-n="ovningar">Övningar</a><a href="#om" data-n="om">Om</a><a class="cta" href="#nyhetsbrev" data-n="nyhetsbrev">Nyhetsbrev</a>
+  </div>
+</div></nav>
+
+<main>
+<!-- START -->
+<div data-view="start">
+  <header class="hero">
+    <svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs><linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c1f25"/><stop offset="1" stop-color="#0c0e11"/></linearGradient>
+      <radialGradient id="glow" cx=".78" cy=".45" r=".45"><stop offset="0" stop-color="#ff6b1a" stop-opacity=".22"/><stop offset="1" stop-color="#ff6b1a" stop-opacity="0"/></radialGradient></defs>
+      <rect width="1200" height="700" fill="url(#gl)"/><rect width="1200" height="700" fill="url(#glow)"/>
+      <g fill="none" stroke="#2a2e35" stroke-width="3">
+        <rect x="40" y="40" width="1120" height="620" rx="6"/><line x1="600" y1="40" x2="600" y2="660"/><circle cx="600" cy="350" r="92"/><circle cx="600" cy="350" r="5" fill="#2a2e35"/>
+        <rect x="40" y="200" width="150" height="300"/><rect x="1010" y="200" width="150" height="300"/>
+        <rect x="40" y="280" width="55" height="140"/><rect x="1105" y="280" width="55" height="140"/>
+        <path d="M190 290 A 70 70 0 0 1 190 410"/><path d="M1010 290 A 70 70 0 0 0 1010 410"/>
+      </g>
+      <g fill="#30343b" id="dots"></g>
+      <path id="route" d="M120 600 C 300 610, 360 430, 520 440 S 760 260, 900 240 S 1060 210, 1110 120" fill="none" stroke="#ff6b1a" stroke-width="5" stroke-linecap="round" stroke-dasharray="1400" style="animation:draw 2.4s ease-out both" opacity=".9"/>
+      <circle cx="120" cy="600" r="10" fill="#ff6b1a"/><circle cx="1110" cy="120" r="14" fill="none" stroke="#ff6b1a" stroke-width="4"/>
+    </svg>
+    <div class="wrap">
+      <div>
+        <h1><span>Idrottspsykologi för idrottare och ledare</span>Vinn matchen i huvudet först</h1>
+        <p>Korta inlägg, konkreta övningar och ett veckobrev som hjälper dig att prestera när det gäller som mest.</p>
+        <div class="btns"><a class="btn o" href="#ovningar">Utforska övningarna</a><a class="btn g" href="#inlagg">Läs inläggen</a></div>
+      </div>
+    </div>
+  </header>
+  <section class="band" style="padding-top:0"><div class="wrap">
+    <div class="doors">
+      <a class="tile" href="#inlagg"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="6" width="40" height="52" rx="6" fill="#0c0e11"/><rect x="16" y="16" width="24" height="4" rx="2" fill="#ff6b1a"/><rect x="16" y="26" width="24" height="3" rx="1.5" fill="#6b6f76"/><rect x="16" y="34" width="18" height="3" rx="1.5" fill="#6b6f76"/><rect x="16" y="42" width="22" height="3" rx="1.5" fill="#6b6f76"/><circle cx="50" cy="48" r="10" fill="#ff6b1a"/><path d="M46 48h8M50 44l4 4-4 4" stroke="#1a0b00" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg><h3>Inlägg</h3><p>Psykologin bakom prestation, förklarad på några minuter.</p><span class="go">Läs inläggen →</span></a>
+      <a class="tile" href="#ovningar"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="30" cy="34" r="24" fill="#0c0e11"/><circle cx="30" cy="34" r="16" fill="none" stroke="#6b6f76" stroke-width="3"/><circle cx="30" cy="34" r="7" fill="#ff6b1a"/><path d="M30 34 52 10" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M46 8h8v8" stroke="#ff6b1a" stroke-width="3" fill="none" stroke-linecap="round"/></svg><h3>Övningar</h3><p>Mental träning för idrottare och för tränare och ledare.</p><span class="go">Hitta en övning →</span></a>
+      <a class="tile" href="#nyhetsbrev"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="14" width="52" height="38" rx="6" fill="#0c0e11"/><path d="M8 18 32 36 56 18" stroke="#6b6f76" stroke-width="3" fill="none"/><circle cx="52" cy="16" r="9" fill="#ff6b1a"/><text x="52" y="20.5" text-anchor="middle" font-size="12" font-weight="700" fill="#1a0b00" font-family="Inter Tight,sans-serif">1</text></svg><h3>Nyhetsbrev</h3><p>Ett kort mejl i veckan med en övning att testa direkt.</p><span class="go">Prenumerera →</span></a>
+    </div>
+  </div></section>
+  <section class="band" style="padding-top:0"><div class="wrap duo">
+    <div class="feat" id="weekly"></div>
+    <div><div class="head"><h2>Senaste inläggen</h2><a class="btn l" href="#inlagg">Alla inlägg</a></div><div class="list" id="latest"></div></div>
+  </div></section>
+  <section class="band news strip"><div class="wrap">
+    <div><h2>Mental träning i inkorgen</h2><p>Ett mejl i veckan. Avsluta när du vill.</p></div>
+    <a class="btn" href="#nyhetsbrev">Prenumerera på nyhetsbrevet</a>
+  </div></section>
+</div>
+
+<!-- INLÄGG -->
+<div data-view="inlagg">
+  <header class="sub"><svg class="pitchS" aria-hidden="true"></svg><div class="wrap"><a class="crumb" href="#start">← Start</a><h1>Inlägg</h1><p>Idrottspsykologi förklarad kort och enkelt, så att du kan använda den redan på nästa träning.</p></div></header>
+  <section class="band"><div class="wrap"><p class="note" style="margin:0 0 16px">Exempeltexter, byt mot dina egna.</p><div class="grid" id="posts"></div></div></section>
+</div>
+
+<!-- ENSKILT INLÄGG -->
+<div data-view="post">
+  <header class="sub"><svg class="pitchS" aria-hidden="true"></svg><div class="wrap"><a class="crumb" href="#inlagg">← Alla inlägg</a><div class="tag" id="ptag" style="color:#ff8a4a"></div><h1 id="ptitle"></h1></div></header>
+  <section class="band"><div class="article" id="pbody"></div></section>
+</div>
+
+<!-- ÖVNINGAR -->
+<div data-view="ovningar">
+  <header class="sub"><svg class="pitchS" aria-hidden="true"></svg><div class="wrap"><a class="crumb" href="#start">← Start</a><h1>Övningar</h1><p>17 övningar för idrottare och ledare. Välj målgrupp och öppna en övning. Alla går att göra utan utrustning.</p></div></header>
+  <section class="band"><div class="wrap">
+    <div class="chips" role="group" aria-label="Filtrera övningar" style="margin-bottom:22px">
+      <button class="chip" data-f="alla" aria-pressed="true">Alla</button>
+      <button class="chip" data-f="idrottare" aria-pressed="false">Idrottare</button>
+      <button class="chip" data-f="ledare" aria-pressed="false">Ledare</button>
+    </div>
+    <div class="exl" id="exlist"></div>
+  </div></section>
+</div>
+
+<!-- NYHETSBREV -->
+<div data-view="nyhetsbrev">
+  <section class="band news" style="padding-block:clamp(48px,7vw,104px)"><div class="wrap">
+    <div><a class="crumb" href="#start" style="color:#1a0b00">← Start</a><h1 style="font-size:clamp(40px,6vw,68px)">Mental träning i inkorgen</h1>
+      <p style="font-size:18px">Ett kort mejl varje vecka:</p>
+      <ul><li>en övning att testa direkt</li><li>psykologin bakom, kort förklarad</li><li>ett tips för tränare och ledare</li></ul></div>
+    <div id="mlb2-49242522" class="ml-form-embedContainer ml-subscribe-form ml-subscribe-form-49242522">
+      <div class="row-form">
+        <form id="nf" class="ml-block-form" action="https://assets.mailerlite.com/jsonp/2834580/forms/205541809634412407/subscribe" data-code="" method="post" target="_blank">
+          <div class="ml-form-formContent">
+            <div class="ml-form-fieldRow"><div class="ml-field-group ml-field-name ml-validate-required"><label for="nm">Förnamn</label><input id="nm" aria-required="true" type="text" class="form-control" name="fields[name]" autocomplete="given-name"></div></div>
+            <div class="ml-form-fieldRow ml-last-item"><div class="ml-field-group ml-field-email ml-validate-email ml-validate-required"><label for="em">E-post</label><input id="em" aria-required="true" type="email" class="form-control" name="fields[email]" autocomplete="email"></div></div>
+          </div>
+          <p style="margin:0;font-size:14px">Genom att prenumerera samtycker du till att ditt förnamn och din e-post sparas för att skicka nyhetsbrevet. Läs <a href="#integritet">integritetspolicyn</a>.</p>
+          <input type="hidden" name="ml-submit" value="1">
+          <div class="ml-form-embedSubmit">
+            <button type="submit" class="btn primary">Prenumerera</button>
+            <button disabled="disabled" style="display:none" type="button" class="btn loading">Skickar…</button>
+          </div>
+          <input type="hidden" name="anticsrf" value="true">
+        </form>
+      </div>
+      <div class="row-success" style="display:none">
+        <p class="msg" style="font-size:20px">Tack! Du är anmäld. Välkomstmejlet med guiden är på väg till din inkorg.</p>
+      </div>
+    </div>
+  </div></section>
+</div>
+
+<!-- OM -->
+<div data-view="om">
+  <header class="sub"><svg class="pitchS" aria-hidden="true"></svg><div class="wrap"><a class="crumb" href="#start">← Start</a><h1>Om Mind in Play</h1></div></header>
+  <section class="band"><div class="wrap about">
+    <img src="teo.jpg" alt="Teo Stjernqvist">
+    <div><h2>Hej, jag heter Teo</h2>
+      <p>Jag har en kandidatexamen med psykologi som huvudområde och har engagerat mig i idrott hela livet: som spelare, som ledare och i dag som idrottspsykologisk rådgivare. Därför känner jag idrotten inifrån, inte bara från teorin.</p>
+      <p>Det som driver mig är psykologin bakom prestation. Varför lyckas vissa bäst när det gäller som mest, medan andra tappar det de kan? Och hur tränar man huvudet lika medvetet som kroppen? Det är de frågorna jag vill hjälpa fler att hitta svar på.</p>
+      <p>Med Mind in Play vill jag göra idrottspsykologi enkel att använda. För unga idrottare som vill utvecklas, för elitidrottare som jagar de sista procenten och för tränare som formar nästa generation.</p>
+      <p>Här delar jag korta inlägg och konkreta övningar. Följ med på TikTok och Instagram för dagliga tips.</p>
+      <ul class="facts"><li>Kandidatexamen med psykologi som huvudområde</li><li>Idrottspsykologisk rådgivare</li><li>Spelare och ledare inom idrotten</li></ul>
+      <div class="pill"><a class="btn o" href="https://www.tiktok.com/@mindinplay">TikTok</a><a class="btn l" href="https://www.instagram.com/mip.sport/">Instagram</a></div>
+    </div>
+  </div></section>
+</div>
+<!-- INTEGRITET -->
+<div data-view="integritet">
+  <header class="sub"><svg class="pitchS" aria-hidden="true"></svg><div class="wrap"><a class="crumb" href="#start">← Start</a><h1>Integritetspolicy</h1><p>Så hanterar Mind in Play dina personuppgifter. Senast uppdaterad 25 november 2026.</p></div></header>
+  <section class="band"><div class="article policy">
+    <h3>Vem ansvarar för dina uppgifter?</h3>
+    <p>Teo Stjernqvist, som driver Mind in Play, är personuppgiftsansvarig. Du når mig på hej@mindinplay.se.</p>
+    <h3>Vilka uppgifter sparas?</h3>
+    <p>När du prenumererar på nyhetsbrevet sparas din e-postadress, ditt förnamn om du anger det och vilken grupp du tillhör (idrottare, tränare/ledare eller förälder). Inga andra uppgifter samlas in via sajten.</p>
+    <h3>Varför sparas de?</h3>
+    <p>Uppgifterna används bara för att skicka nyhetsbrevet och anpassa innehållet efter vem du är. De säljs aldrig och används inte till något annat. Den rättsliga grunden är ditt samtycke, som du ger när du anmäler dig.</p>
+    <h3>Vem mer har tillgång till dem?</h3>
+    <p>Nyhetsbrevet skickas via MailerLite, en e-posttjänst inom EU som lagrar uppgifterna för Mind in Plays räkning och följer dataskyddsförordningen (GDPR).</p>
+    <h3>Hur länge sparas de?</h3>
+    <p>Så länge du prenumererar. Avregistrerar du dig raderas dina uppgifter.</p>
+    <h3>Dina rättigheter</h3>
+    <p>Du kan när som helst avregistrera dig via länken längst ner i varje nyhetsbrev. Du har också rätt att få veta vilka uppgifter som finns om dig, få dem rättade eller raderade. Hör av dig till hej@mindinplay.se. Om du är missnöjd med hur dina uppgifter hanteras kan du vända dig till Integritetsskyddsmyndigheten (IMY).</p>
+    <h3>Ansvarsfriskrivning</h3>
+    <p>Innehållet på Mind in Play är allmän information om idrottspsykologi och mental träning. Det ersätter inte individuell rådgivning, och inte heller vård eller behandling. Mår du dåligt eller behöver stöd, kontakta vården, till exempel 1177.</p>
+  </div></section>
+</div>
+</main>
+
+<footer class="band"><div class="wrap">
+  <div><span class="brand">MIND IN <b style="color:var(--or)">PLAY</b></span><br>The psychology behind performance</div>
+  <div><a href="#inlagg">Inlägg</a> · <a href="#ovningar">Övningar</a> · <a href="#nyhetsbrev">Nyhetsbrev</a> · <a href="#om">Om</a></div>
+  <div>Kontakt: hej@mindinplay.se<br>@mindinplay på TikTok<br>@mip.sport på Instagram</div>
+  <div>© 2026 Mind in Play<br><a href="#integritet">Integritetspolicy</a></div>
+  <p style="flex-basis:100%;margin:8px 0 0;font-size:13px">Innehållet är allmän information om idrottspsykologi och ersätter inte individuell rådgivning, vård eller behandling.</p>
+</div></footer>
+
+<script>
+{
+const pre=document.getElementById("pre"),c=document.getElementById("pcnt");
+if(matchMedia("(prefers-reduced-motion: reduce)").matches){pre.remove()}else{let n=0;const done=()=>{pre.classList.add("go");setTimeout(()=>pre.remove(),1000)};const t=setInterval(()=>{n=Math.min(100,n+Math.ceil(Math.random()*9));c.textContent=n;if(n>=100){clearInterval(t);setTimeout(done,250)}},55);setTimeout(done,3000)}
+}
+{
+const P=[
+ {c:"Självförtroende",t:"Självförtroende byggs, det föds inte med dig",d:"Forskningen pekar ut fyra källor till självförtroende. Den viktigaste har du själv kontroll över.",s:3,b:["Psykologen Albert Bandura beskrev fyra källor till tron på den egna förmågan: egna lyckade erfarenheter, att se någon lik dig lyckas, uppmuntran från andra och hur du tolkar kroppens signaler. Den starkaste källan är den första: det du faktiskt har klarat av.","Det betyder att självförtroende går att träna. Bryt ner svåra moment i delar du kan lyckas med, öka svårigheten stegvis och lägg märke till framstegen. Självförtroendet följer efter handlingen, inte tvärtom."],k:"Skriv ner tre saker du klarade på träningen i dag."},
+ {c:"Ledarskap",t:"Det du berömmer är det laget jagar",d:"Tränarens fokus skapar ett klimat. Lärande eller jämförelse, det märks i hela gruppen.",s:3,b:["Forskningen om motivationsklimat skiljer mellan ett klimat där framgång betyder att bli bättre än man var och ett där framgång betyder att vara bättre än andra. Det första kopplas ofta till mer glädje, ansträngning och mindre prestationsoro, särskilt hos unga.","Klimatet skapas i det lilla: vad du berömmer, hur du reagerar på misstag och om alla får chansen att utvecklas. Beröm insats, lärande och modiga försök, inte bara resultat och talang."],k:"Räkna hur ofta du berömmer insats jämfört med resultat på nästa träning."},
+ {c:"Visualisering",t:"Så visualiserar du på rätt sätt",d:"Att bara tänka positivt räcker inte. Inre bilder fungerar bäst när de liknar verkligheten.",s:3,b:["Visualisering fungerar bäst när den är så verklighetstrogen som möjligt: i din egen arena, i ditt eget perspektiv, i matchtempo och med känslan i kroppen. Ju fler sinnen du använder, desto mer liknar träningen den riktiga situationen.","Visualisera inte bara det perfekta. Se också hur du hanterar ett misstag eller en tuff situation och tar dig tillbaka. Då förbereder du hjärnan för hela matchen, inte bara för drömscenariot."],k:"Testa övningen 'Visualisera din bästa insats' tre kvällar i rad."},
+ {c:"Motivation",t:"Därför behöver unga idrottare få välja",d:"Motivation som kommer inifrån håller längre. Tre behov avgör om den växer.",s:3,b:["Enligt självbestämmandeteorin växer den inre motivationen när tre behov tillgodoses: att känna att man har inflytande, att man blir bättre och att man hör till. Saknas de blir idrotten lätt något man gör för någon annans skull.","För tränare och föräldrar handlar det om små saker. Låt spelarna välja en del av träningen, förklara varför ni gör en övning och se till att alla känner sig som en del av laget."],k:"Ge laget ett eget val på nästa träning."},
+ {c:"Prestation",t:"Varför du spelar sämre i match än på träning",d:"När pressen stiger börjar många styra rörelser som redan sitter. Så bryter du mönstret.",s:3,b:["På träning sköter kroppen tekniken på autopilot. I match, när mycket står på spel, är det vanligt att uppmärksamheten vänds inåt: du börjar tänka på exakt hur du ska skjuta, slå eller springa. Det brukar kallas att 'tänka för mycket' och det kan göra inövade rörelser stela.","Lösningen är sällan att tänka hårdare, utan att flytta fokus utåt: mot målet, bollen eller en enkel ledtråd som 'mjuk' eller 'framåt'. Det ger hjärnan något att göra utan att den lägger sig i tekniken."],k:"Välj ett yttre fokus och ett enda ledord före nästa match."},
+ {c:"Nervositet",t:"Nervositet är energi, inte ett varningstecken",d:"Hjärtklappning och fjärilar i magen betyder att kroppen gör sig redo.",s:2,b:["Kroppens reaktion före en tävling liknar den vid glädje och förväntan: pulsen stiger och du får mer energi. Det är tolkningen som avgör om det känns som hot eller som laddning.","Att säga till sig själv 'jag är taggad' i stället för 'jag måste lugna mig' är ett enkelt sätt att använda energin i stället för att slåss mot den."],k:"Byt 'jag är nervös' mot 'kroppen gör sig redo'."},
+ {c:"Självprat",t:"Rösten i huvudet går att träna",d:"Det du säger till dig själv påverkar fokus och självförtroende. Gör det till ett verktyg.",s:3,b:["Alla idrottare pratar med sig själva, högt eller tyst. Självprat kan vara instruerande ('höga knän') eller motiverande ('kom igen, en till'). Instruerande fungerar ofta bäst i tekniska moment och motiverande i uthållighet.","Börja med att lägga märke till vad du säger efter ett misstag. Skriv sedan ner två fraser du vill använda i stället, och öva på dem på träning innan du tar dem till match."],k:"Ha en instruerande och en motiverande fras redo."},
+ {c:"Fokus",t:"Kontrollera det du kan kontrollera",d:"Resultat, domare och motståndare styr du inte. Din insats gör du.",s:2,b:["Mål som handlar om resultat, som att vinna, är viktiga för motivationen men ligger delvis utanför din kontroll. Processmål, som 'vinn första steget' eller 'kommunicera högt', ligger helt i dina händer.","Idrottare som fokuserar på processen under själva matchen får ofta lättare att hålla nerverna i schack, eftersom fokus ligger på nästa handling och inte på slutresultatet."],k:"Sätt två processmål före varje match."},
+ {c:"Ledarskap",t:"Tränarens ord stannar kvar",d:"Det du säger i pausen kan forma hur spelaren ser på sig själv länge efteråt.",s:3,b:["Spelare minns ofta tonen mer än innehållet. Feedback som riktas mot beteende ('du tappade positionen') går att göra något åt. Feedback om personen ('du är för slarvig') blir lätt en etikett.","Ett lag där man vågar göra fel och säga ifrån utan att bli förlöjligad, det som kallas psykologisk trygghet, lär sig snabbare. Det börjar med hur ledaren själv reagerar på misstag."],k:"Kommentera beteenden, inte personer."},
+ {c:"Återhämtning",t:"Släpp misstaget på fem sekunder",d:"Det är inte misstaget som kostar mest, utan de som följer när du ältar.",s:2,b:["Efter ett misstag är det lätt att fastna i huvudet medan spelet fortsätter. Många idrottare använder en kort återställningsrutin: en fysisk signal, ett andetag och ett ord som tar dem tillbaka till nuet.","Rutinen behöver vara så enkel att den fungerar under press. Öva den på träning varje gång något går fel, så sitter den när det gäller."],k:"Bygg din egen återställning med övningen 'Återställ efter misstag'."}
+];
+const E=[
+ {g:"idrottare",m:1,t:"Fysiologisk suck",w:"Snabbaste sättet att varva ner",why:"Två inandningar fyller lungorna helt, och en lång utandning hjälper kroppen att växla ner.",st:["Andas in djupt genom näsan.","Ta en kort extra inandning ovanpå den första.","Andas ut långsamt genom munnen, längre än inandningen.","Upprepa 2–3 gånger."]},
+ {g:"idrottare",m:1,t:"Omtolka nervositeten",w:"Gör pirr till energi",why:"Att se kroppens reaktion som laddning i stället för hot kan göra att du presterar bättre under press.",st:["Lägg märke till var du känner nervositeten i kroppen.","Säg till dig själv: 'Kroppen gör sig redo'.","Byt 'jag är nervös' mot 'jag är taggad'.","Rikta energin mot din första uppgift i matchen."]},
+ {g:"idrottare",m:3,t:"Hitta ditt ledord",w:"Ett ord som styr fokus",why:"Korta instruerande ord hjälper dig att fokusera utåt i stället för att detaljstyra tekniken.",st:["Välj ett moment du vill bli bättre på.","Hitta ett ord på 1–2 ord som beskriver känslan eller målet, till exempel 'mjuk', 'explosiv' eller 'framåt'.","Säg ordet tyst precis innan momentet på träning.","Använd samma ord i match."]},
+ {g:"idrottare",m:5,t:"Kontrollcirkeln",w:"Släpp det du inte kan påverka",why:"Fokus på det du kan påverka minskar oro och ger energi till rätt saker.",st:["Rita en cirkel på ett papper.","Skriv det du kan kontrollera inför matchen inuti, till exempel insats, förberedelse och kroppsspråk.","Skriv det du inte kan kontrollera utanför, till exempel domare, väder och motståndare.","Välj två saker inifrån cirkeln att fokusera på."]},
+ {g:"idrottare",m:5,t:"3-2-1 efter match",w:"Lär dig av varje match",why:"Strukturerad reflektion gör att du lär dig av både bra och dåliga matcher utan att älta.",st:["Skriv 3 saker som gick bra.","Skriv 2 saker du lärde dig.","Skriv 1 sak du fokuserar på till nästa träning.","Lägg sedan matchen bakom dig."]},
+ {g:"idrottare",m:5,t:"Självförtroendebanken",w:"Spara bevis på din förmåga",why:"Egna lyckade erfarenheter är den starkaste källan till självförtroende.",st:["Skapa en anteckning i mobilen som heter 'Självförtroendebanken'.","Skriv efter varje träning ner en sak du gjorde bra.","Lägg till beröm du fått och svåra lägen du klarat.","Läs igenom listan dagen före match."]},
+ {g:"ledare",m:10,t:"Bygg ett utvecklingsklimat",w:"Fokus på lärande, inte jämförelse",why:"Ett klimat där framgång betyder att bli bättre kopplas till mer glädje och mindre prestationsoro.",st:["Beröm insats, framsteg och modiga försök, inte bara resultat.","Låt spelarna jämföra sig med sig själva, inte med varandra.","Behandla misstag som en del av lärandet.","Se till att alla får chansen att utvecklas, inte bara de bästa."]},
+ {g:"ledare",m:2,t:"Ge spelarna ett val",w:"Stärk den inre motivationen",why:"Att få påverka ökar känslan av inflytande, som är ett av motivationens grundbehov.",st:["Välj en del av träningen där spelarna får bestämma, till exempel en övning eller ett fokusområde.","Förklara varför ni gör de övningar du väljer.","Fråga spelarna vad de vill bli bättre på.","Följ upp deras val på nästa träning."]},
+ {g:"ledare",m:5,t:"Matchsnack med max tre budskap",w:"Tydligt och lugnt före avspark",why:"Under press är det svårt att ta in mycket information. Få och tydliga budskap fastnar.",st:["Välj högst tre saker laget ska fokusera på.","Formulera dem som handlingar, till exempel 'prata högt i försvaret'.","Håll en lugn ton, din energi smittar.","Avsluta med något som stärker laget, inte med varningar."]},
+ {g:"idrottare",m:2,t:"Boxandning före start",w:"Sänker pulsen och skärper fokus",why:"Jämna, långsamma andetag hjälper kroppen att växla ner från stress.",st:["Andas in genom näsan i 4 sekunder.","Håll andan i 4 sekunder.","Andas ut lugnt i 4 sekunder.","Håll i 4 sekunder. Upprepa 4 varv. Känns det obekvämt att hålla andan, hoppa över pauserna och gör utandningen lite längre."]},
+ {g:"idrottare",m:1,t:"Återställ efter misstag",w:"Tillbaka i spelet på några sekunder",why:"En inövad rutin bryter ältandet och flyttar fokus till nästa aktion.",st:["Gör en fysisk signal, till exempel klapp på låret eller torka av händerna.","Ta ett djupt andetag ut.","Säg ditt ledord, till exempel 'nästa'.","Fokusera på en sak du ska göra i nästa moment."]},
+ {g:"idrottare",m:5,t:"Visualisera din bästa insats",w:"Förbered hjärnan för matchsituationer",why:"Att se och känna en rörelse inifrån aktiverar liknande processer som när du utför den.",st:["Sätt dig bekvämt och blunda.","Se arenan, hör ljuden och känn underlaget.","Spela upp tre moment där du lyckas, i realtid och ur ditt eget perspektiv.","Spela upp ett moment där något går fel och se dig själv återhämta dig.","Använd alla sinnen: ljud, känslan i kroppen och tempot ska likna matchen."]},
+ {g:"idrottare",m:3,t:"Bygg din förberedelserutin",w:"Samma start varje gång, oavsett läge",why:"En fast rutin ger trygghet och styr uppmärksamheten bort från oro.",st:["Välj 3–4 steg du gör före varje straff, serve eller start.","Lägg in ett andetag och ett ledord.","Gör rutinen exakt likadant på varje träning i två veckor.","Ta med den in i match."]},
+ {g:"ledare",m:10,t:"Snabbdebrief efter match",w:"Lärande i stället för skuldfrågor",why:"En fast struktur gör samtalet konstruktivt även efter en förlust.",st:["Vad gick bra som vi vill göra mer av?","Vad lärde vi oss?","Vad tar vi med till nästa träning?","Avsluta med en sak varje spelare är stolt över."]},
+ {g:"ledare",m:5,t:"Trygghetscheck i laget",w:"Få fler att våga säga sitt",why:"Psykologisk trygghet gör att spelare vågar fråga, testa och erkänna misstag.",st:["Be spelarna skriva anonymt på en lapp: 'En sak som skulle göra laget bättre'.","Läs upp några och tacka för ärligheten.","Välj en sak att testa under veckan.","Följ upp nästa vecka och berätta vad ni gjorde."]},
+ {g:"ledare",m:2,t:"Feedback som går att använda",w:"Konkret, kort och framåtriktad",why:"Feedback om beteende går att förändra, kritik mot personen gör det sällan.",st:["Beskriv vad du såg: 'När du tog emot bollen vänd mot egen planhalva...'","Säg vad det ledde till.","Föreslå ett alternativ att testa.","Fråga hur spelaren själv upplevde det."]},
+ {g:"idrottare",m:2,t:"Processmål inför match",w:"Fokus på det du styr",why:"Processmål ger fokus på insatsen i stället för resultatet.",st:["Skriv ner två saker du ska göra bra i matchen, till exempel 'prata högt' eller 'vinn första steget'.","Gör dem mätbara om du kan.","Läs dem i omklädningsrummet.","Utvärdera dem efter match, oavsett resultat."]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const art=i=>{let r="";for(let k=0;k<6;k++){r+=`<circle cx="${40+((i*53+k*71)%320)}" cy="${20+((i*37+k*29)%80)}" r="${3+k%3}" fill="#30343b"/>`}return `<svg viewBox="0 0 400 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="#2a2e35" stroke-width="2" fill="none"><line x1="200" y1="0" x2="200" y2="120"/><circle cx="200" cy="60" r="34"/></g>${r}<path d="M20 ${100-i*6} C 120 ${110-i*8}, 220 ${30+i*5}, 380 ${20+i*4}" stroke="#ff6b1a" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`};
+document.getElementById("posts").innerHTML=P.map((p,i)=>`<a class="post" href="#inlagg-${i+1}"><div class="art">${art(i)}</div><div class="body"><span class="tag">${esc(p.c)} · ${p.s} min läsning</span><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><span class="more">Läs inlägget →</span></div></a>`).join("");
+document.getElementById("latest").innerHTML=P.slice(0,4).map((p,i)=>`<a class="li" href="#inlagg-${i+1}"><div class="art">${art(i)}</div><div><span class="tag">${esc(p.c)} · ${p.s} min</span><strong>${esc(p.t)}</strong></div></a>`).join("");
+const w=E.find(x=>x.t==="Återställ efter misstag");
+document.getElementById("weekly").innerHTML=`<span class="tag">Veckans övning · för idrottare</span><h2 style="font-size:clamp(30px,4vw,42px)">${esc(w.t)}</h2><div class="big">${w.m}<small>minut</small></div><ol>${w.st.map(s=>`<li>${esc(s)}</li>`).join("")}</ol><a class="btn o" href="#ovningar" style="align-self:start">Fler övningar</a>`;
+const xl=document.getElementById("exlist");
+const renderE=f=>{xl.innerHTML=E.filter(x=>f==="alla"||x.g===f).map(x=>`<details class="card"><summary><span class="min">${x.m}<small>min</small></span><span><span class="t">${esc(x.t)}</span><br><span class="w">${x.g==="ledare"?"För ledare":"För idrottare"} · ${esc(x.w)}</span></span><span class="pl" aria-hidden="true">+</span></summary><ol>${x.st.map(s=>`<li>${esc(s)}</li>`).join("")}</ol><p class="why"><strong>Varför det fungerar:</strong> ${esc(x.why)}</p></details>`).join("")};
+renderE("alla");
+const chips=[...document.querySelectorAll(".chip")];
+chips.forEach(c=>c.addEventListener("click",()=>{chips.forEach(o=>o.setAttribute("aria-pressed",o===c?"true":"false"));renderE(c.dataset.f)}));
+let sd=7,dh="";
+for(let k=0;k<26;k++){sd=sd*16807%2147483647;const x=80+sd%1040;sd=sd*16807%2147483647;const y=70+sd%560;dh+=`<circle cx="${x}" cy="${y}" r="${2+k%3}"/>`}
+document.getElementById("dots").innerHTML=dh;
+const slim=`<rect width="1200" height="300" fill="#0c0e11"/><g fill="none" stroke="#2a2d33" stroke-width="3"><line x1="900" y1="0" x2="900" y2="300"/><circle cx="900" cy="150" r="90"/><rect x="1080" y="60" width="120" height="180"/></g><path d="M560 280 C 700 270, 760 140, 900 150 S 1100 60, 1180 40" stroke="#ff6b1a" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/>`;
+document.querySelectorAll(".pitchS").forEach(s=>{s.setAttribute("viewBox","0 0 1200 300");s.setAttribute("preserveAspectRatio","xMaxYMid slice");s.innerHTML=slim});
+const views=[...document.querySelectorAll("[data-view]")],navs=[...document.querySelectorAll(".links a")];
+const route=()=>{let h=(location.hash||"#start").slice(1),v=h,sec=h;const m=h.match(/^inlagg-(\d+)$/);
+ if(m&&P[m[1]-1]){v="post";sec="inlagg";const i=+m[1]-1,p=P[i];
+  document.getElementById("ptag").textContent=p.c+" · "+p.s+" min läsning";document.getElementById("ptitle").textContent=p.t;
+  const prev=i>0?`<a class="btn l" href="#inlagg-${i}">← ${esc(P[i-1].t)}</a>`:"<span></span>",next=i<P.length-1?`<a class="btn l" href="#inlagg-${i+2}">${esc(P[i+1].t)} →</a>`:"";
+  document.getElementById("pbody").innerHTML=p.b.map(x=>`<p>${esc(x)}</p>`).join("")+`<p class="take"><strong>Testa:</strong> ${esc(p.k)}</p><div class="pn">${prev}${next}</div>`}
+ if(!views.some(x=>x.dataset.view===v)){v="start";sec="start"}
+ views.forEach(x=>x.classList.toggle("on",x.dataset.view===v));
+ navs.forEach(a=>a.dataset.n===sec?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+ window.scrollTo(0,0)};
+window.addEventListener("hashchange",route);route();
+}
+</script>
+<script>function ml_webform_success_49242522(){var $=window.ml_jQuery||window.jQuery;$('.ml-subscribe-form-49242522 .row-success').show();$('.ml-subscribe-form-49242522 .row-form').hide();}</script>
+<script src="https://groot.mailerlite.com/js/w/webforms.min.js?v83147fa8ce2d95cb73ece7f28b469519" type="text/javascript"></script>
+<script>try{fetch("https://assets.mailerlite.com/jsonp/2834580/forms/205541809634412407/takel")}catch(e){}</script>
+</body>
+</html>
