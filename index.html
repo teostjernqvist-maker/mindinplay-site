@@ -212,7 +212,7 @@ footer a{color:#fff}
     <div class="doors">
       <a class="tile" href="#inlagg"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="6" width="40" height="52" rx="6" fill="#0c0e11"/><rect x="16" y="16" width="24" height="4" rx="2" fill="#ff6b1a"/><rect x="16" y="26" width="24" height="3" rx="1.5" fill="#6b6f76"/><rect x="16" y="34" width="18" height="3" rx="1.5" fill="#6b6f76"/><rect x="16" y="42" width="22" height="3" rx="1.5" fill="#6b6f76"/><circle cx="50" cy="48" r="10" fill="#ff6b1a"/><path d="M46 48h8M50 44l4 4-4 4" stroke="#1a0b00" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg><h3>Inlägg</h3><p>Psykologin bakom prestation, förklarad på några minuter.</p><span class="go">Läs inläggen →</span></a>
       <a class="tile" href="#ovningar"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="30" cy="34" r="24" fill="#0c0e11"/><circle cx="30" cy="34" r="16" fill="none" stroke="#6b6f76" stroke-width="3"/><circle cx="30" cy="34" r="7" fill="#ff6b1a"/><path d="M30 34 52 10" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M46 8h8v8" stroke="#ff6b1a" stroke-width="3" fill="none" stroke-linecap="round"/></svg><h3>Övningar</h3><p>Mental träning för idrottare och för tränare och ledare.</p><span class="go">Hitta en övning →</span></a>
-      <a class="tile" href="#nyhetsbrev"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="14" width="52" height="38" rx="6" fill="#0c0e11"/><path d="M8 18 32 36 56 18" stroke="#6b6f76" stroke-width="3" fill="none"/><circle cx="52" cy="16" r="9" fill="#ff6b1a"/><text x="52" y="20.5" text-anchor="middle" font-size="12" font-weight="700" fill="#1a0b00" font-family="Inter Tight,sans-serif">1</text></svg><h3>Nyhetsbrev</h3><p>Ett kort mejl i veckan med en övning att testa direkt.</p><span class="go">Prenumerera →</span></a>
+      <a class="tile" href="#nyhetsbrev"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="14" width="52" height="38" rx="6" fill="#0c0e11"/><path d="M8 18 32 36 56 18" stroke="#6b6f76" stroke-width="3" fill="none"/><circle cx="52" cy="16" r="9" fill="#ff6b1a"/><text x="52" y="20.5" text-anchor="middle" font-size="12" font-weight="700" fill="#1a0b00" font-family="Inter Tight,sans-serif">1</text></svg><h3>Nyhetsbrev</h3><p>Ett kort mejl i månaden med en övning att testa direkt.</p><span class="go">Prenumerera →</span></a>
     </div>
   </div></section>
   <section class="band" style="padding-top:0"><div class="wrap duo">
@@ -220,7 +220,7 @@ footer a{color:#fff}
     <div><div class="head"><h2>Senaste inläggen</h2><a class="btn l" href="#inlagg">Alla inlägg</a></div><div class="list" id="latest"></div></div>
   </div></section>
   <section class="band news strip"><div class="wrap">
-    <div><h2>Mental träning i inkorgen</h2><p>Ett mejl i veckan. Avsluta när du vill.</p></div>
+    <div><h2>Mental träning i inkorgen</h2><p>Ett mejl i månaden. Avsluta när du vill.</p></div>
     <a class="btn" href="#nyhetsbrev">Prenumerera på nyhetsbrevet</a>
   </div></section>
 </div>
@@ -254,7 +254,7 @@ footer a{color:#fff}
 <div data-view="nyhetsbrev">
   <section class="band news" style="padding-block:clamp(48px,7vw,104px)"><div class="wrap">
     <div><a class="crumb" href="#start" style="color:#1a0b00">← Start</a><h1 style="font-size:clamp(40px,6vw,68px)">Mental träning i inkorgen</h1>
-      <p style="font-size:18px">Ett kort mejl varje vecka:</p>
+      <p style="font-size:18px">Ett kort mejl varje månad:</p>
       <ul><li>en övning att testa direkt</li><li>psykologin bakom, kort förklarad</li><li>ett tips för tränare och ledare</li></ul></div>
     <div id="mlb2-49242522" class="ml-form-embedContainer ml-subscribe-form ml-subscribe-form-49242522">
       <div class="row-form">
@@ -366,7 +366,7 @@ const art=i=>{let r="";for(let k=0;k<6;k++){r+=`<circle cx="${40+((i*53+k*71)%32
 document.getElementById("posts").innerHTML=P.map((p,i)=>`<a class="post" href="#inlagg-${i+1}"><div class="art">${art(i)}</div><div class="body"><span class="tag">${esc(p.c)} · ${p.s} min läsning</span><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><span class="more">Läs inlägget →</span></div></a>`).join("");
 document.getElementById("latest").innerHTML=P.slice(0,4).map((p,i)=>`<a class="li" href="#inlagg-${i+1}"><div class="art">${art(i)}</div><div><span class="tag">${esc(p.c)} · ${p.s} min</span><strong>${esc(p.t)}</strong></div></a>`).join("");
 const w=E.find(x=>x.t==="Återställ efter misstag");
-document.getElementById("weekly").innerHTML=`<span class="tag">Veckans övning · för idrottare</span><h2 style="font-size:clamp(30px,4vw,42px)">${esc(w.t)}</h2><div class="big">${w.m}<small>minut</small></div><ol>${w.st.map(s=>`<li>${esc(s)}</li>`).join("")}</ol><a class="btn o" href="#ovningar" style="align-self:start">Fler övningar</a>`;
+document.getElementById("weekly").innerHTML=`<span class="tag">En övning att testa · för idrottare</span><h2 style="font-size:clamp(30px,4vw,42px)">${esc(w.t)}</h2><div class="big">${w.m}<small>minut</small></div><ol>${w.st.map(s=>`<li>${esc(s)}</li>`).join("")}</ol><a class="btn o" href="#ovningar" style="align-self:start">Fler övningar</a>`;
 const xl=document.getElementById("exlist");
 const renderE=f=>{xl.innerHTML=E.filter(x=>f==="alla"||x.g===f).map(x=>`<details class="card"><summary><span class="min">${x.m}<small>min</small></span><span><span class="t">${esc(x.t)}</span><br><span class="w">${x.g==="ledare"?"För ledare":"För idrottare"} · ${esc(x.w)}</span></span><span class="pl" aria-hidden="true">+</span></summary><ol>${x.st.map(s=>`<li>${esc(s)}</li>`).join("")}</ol><p class="why"><strong>Varför det fungerar:</strong> ${esc(x.why)}</p></details>`).join("")};
 renderE("alla");
